@@ -6,12 +6,12 @@ const ORDERS = {
   NS1003: { customerName:'David', product:'Laptop Backpack',      status:'Delivered',         deliveryDate:'August 12, 2026' },
   NS1004: { customerName:'Grace', product:'Smart Watch',          status:'Out for Delivery',  expectedDelivery:'August 13, 2026' },
   NS1005: { customerName:'James', product:'USB-C Charger',        status:'Processing',        expectedDelivery:'August 17, 2026' },
-  NS1006: { customerName:'Martin', product:'School Bag',        status:'Processing',        expectedDelivery:'August 16, 2026' },
+  NS1006: { customerName:'Martin Mawut', product:'School Bag',        status:'Processing',        expectedDelivery:'August 16, 2026' },
   NS1007: { customerName:'Thomas', product:'iphone-17',        status:'Processing',        expectedDelivery:'August 17, 2026' },
   NS1008: { customerName:'Linda', product:'Suit-Case',        status:'Processing',        expectedDelivery:'August 18, 2026' },
    NS1009: { customerName:'John', product:'Ear-phone',        status:'Processing',        expectedDelivery:'August 19, 2026' },
    NS1010: { customerName:'Amjuma', product:'Smart-speaker',        status:'Processing',        expectedDelivery:'August 20, 2026' },
-    NS1011: { customerName:'Allah', product:'Shoes',        status:'Processing',        expectedDelivery:'August 21, 2026' },
+    NS1011: { customerName:'Allah Manyual', product:'Shoes',        status:'Processing',        expectedDelivery:'August 21, 2026' },
 };
 
 let RETURN_REQUESTS = []; // demo/session store: { returnId, orderId, product, reason, status, createdAt }
