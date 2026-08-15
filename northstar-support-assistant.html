@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Northstar Support Assistant — MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<body>
+
+<!-- ============ LANDING SCREEN ============ -->
+<div id="landing" class="screen">
+  <header class="brandbar">
+    <div class="brand">
+      <div class="brand-mark">N</div>
+      <div class="brand-text">
+        <div class="name">Northstar Retail Co.</div>
+        <div class="sub">Support Assistant</div>
+      </div>
+    </div>
+    <div class="brandbar-actions">
+      <button class="icon-btn" onclick="openDemo()">🗂 Demo Data</button>
+    </div>
+  </header>
+
+  <main class="landing-main">
+    <span class="eyebrow"><h2>NorthStar CO. Support Assistant </h2></span>
+    <h2>How can we help you today?</h2>
+    <p class="lede">Get quick answers about your orders, returns, and refunds.</p>
+    <button class="btn-primary" onclick="startChat(null)">Start Chat</button>
+    <div class="quick-actions-row">
+      <button class="quick-chip" onclick="startChat({label:'📦 Check Order Status', action: askOrderNumber})">📦 Check Order Status</button>
+      <button class="quick-chip" onclick="startChat({label:'🔄 Returns &amp; Refunds', action: showReturnsMenu})">🔄 Returns &amp; Refunds</button>
+    </div>
+
+    <div class="route-rail-wrap">
+      <div class="route-rail">
+        <div class="route-stop origin">📦</div>
+        <div class="route-marker">🚚</div>
+        <div class="route-stop dest">🏠</div>
+      </div>
+      <p class="route-caption">Every order, tracked from warehouse to doorstep</p>
+    </div>
+  </main>
+
+  <footer class="landing-footer">
+    <p class="footer-line">Northstar Support Assistant — MVP Demonstration</p>
+    <span class="mvp-badge">● MVP / Demo Environment</span>
+    <div class="footer-links">
+      <button onclick="openReadiness()">MVP Readiness</button>
+      <button onclick="openDemo()">Demo Data Panel</button>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ CHAT SCREEN ============ -->
+<div id="chatScreen" class="screen visually-hidden">
+  <div class="chat-wrap">
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <button class="back-btn" onclick="goToLanding()" title="Back">←</button>
+        <div class="chat-title">
+          <div class="name">Northstar Retail Co.</div>
+          <div class="sub">Support Assistant online</div>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button class="icon-btn" onclick="openDemo()">🗂 Demo</button>
+        <button class="icon-btn" onclick="restartChat()">↺ Restart</button>
+      </div>
+    </div>
+
+    <div id="messages" class="messages"></div>
+    <div id="quickActions" class="quick-actions"></div>
+
+    <div class="composer">
+      <input id="chatInput" type="text" placeholder="Type your message…" autocomplete="off" />
+      <button class="send-btn" id="sendBtn" onclick="handleSendClick()">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DEMO DATA MODAL ============ -->
+<div id="demoModal" class="modal-overlay visually-hidden" onclick="if(event.target===this) closeDemo()">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>🗂 Demo Data Panel</h2>
+      <button class="modal-close" onclick="closeDemo()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top:0;">Sample data used to demonstrate this MVP. Nothing here connects to a real order-management, payment, or refund system.</p>
+      <h3>Sample Orders</h3>
+      <table class="demo-table">
+        <thead><tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Status</th><th>Delivery</th></tr></thead>
+        <tbody id="demoOrdersBody"></tbody>
+      </table>
+      <h3>Sample Return Requests (this session)</h3>
+      <table class="demo-table" id="demoReturnsTable">
+        <thead><tr><th>Return ID</th><th>Order</th><th>Product</th><th>Status</th></tr></thead>
+        <tbody id="demoReturnsBody"></tbody>
+      </table>
+      <div id="demoReturnsEmpty" class="empty-note">No return requests created yet — try "I want to start a return" in the chat.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ READINESS MODAL ============ -->
+<div id="readinessModal" class="modal-overlay visually-hidden" onclick="if(event.target===this) closeReadiness()">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>MVP Readiness</h2>
+      <button class="modal-close" onclick="closeReadiness()">✕</button>
+    </div>
+    <div class="modal-body readiness-grid">
+      <div class="readiness-section works">
+        <h3>✅ What Works</h3>
+        <ul>
+          <li>Order-status lookup</li>
+          <li>Returns/refunds information</li>
+          <li>Sample return request submission</li>
+          <li>Chatbot navigation &amp; natural-language shortcuts</li>
+          <li>Responsive interface (desktop, tablet, mobile)</li>
+          <li>Error handling for invalid/empty input</li>
+        </ul>
+      </div>
+      <div class="readiness-section limits">
+        <h3>⚠️ Known Limitations</h3>
+        <ul>
+          <li>Uses sample/mock order data</li>
+          <li>No live order-management integration</li>
+          <li>No production authentication</li>
+          <li>No real payment/refund processing</li>
+          <li>No production deployment configuration</li>
+          <li>Security testing is not yet complete</li>
+          <li>Stock availability is outside the MVP scope</li>
+        </ul>
+      </div>
+      <div class="readiness-section next">
+        <h3>➡️ Next Steps for Northstar</h3>
+        <ul>
+          <li>Connect the application to the real order-management system</li>
+          <li>Replace mock data with approved production data</li>
+          <li>Implement authentication and authorization</li>
+          <li>Connect approved return/refund systems</li>
+          <li>Perform security and privacy testing</li>
+          <li>Conduct real customer-support testing</li>
+          <li>Configure production hosting and monitoring</li>
+          <li>Establish a process for maintaining support information</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
