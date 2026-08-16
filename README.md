@@ -62,3 +62,5 @@ Try `NS9999` to see the "order not found" handling.
 6. Open MVP Readiness from the footer to review what works, current limitations, and next steps.
 
 This application is an MVP demonstration for the Northstar Sprint. It uses sample data and is not connected to Northstar's production systems.
+
+created by Edmund Mwanjelle

@@ -486,3 +486,4 @@ document.addEventListener('keydown', (e) => {
     closeReadiness();
   }
 });
+
