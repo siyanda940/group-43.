@@ -89,6 +89,7 @@
     padding:16px 34px;border-radius:999px;font-size:16px;font-weight:600;
     box-shadow:0 10px 24px rgba(51,65,140,0.28);transition:.15s;
   }
+  
   .btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px);}
   .quick-actions-row{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap;justify-content:center;}
   .quick-chip{
